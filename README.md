@@ -21,8 +21,65 @@ To implement an error control mechanism with the Selective Repeat protocol and a
 12.	Compare the results obtained for 0%, 10%, 20%, 30%, and 40% packet-loss conditions.
  
 # C++ PROGRAM
+```
+
+#include <stdio.h>
+
+#define window_size 4
+
+int main()
+{
+    int i, window_start = 1, ack, n;
+
+    printf("SLIDING WINDOW PROTOCOL\n");
+    printf("GO BACK N ARQ\n");
+
+    printf("Enter the no of frames: ");
+    scanf("%d", &n);
+
+    char frame[n + 1][10];
+
+    for(i = 1; i <= n; i++)
+    {
+        printf("Content for frame %d: ", i);
+        scanf("%9s", frame[i]);
+    }
+
+    while(window_start <= n)
+    {
+        printf("\nSending frames:\n");
+
+        for(i = window_start; i < window_start + window_size && i <= n; i++)
+        {
+            printf("Frame %d: %s\n", i, frame[i]);
+        }
+
+        printf("\nEnter frame number with no ACK (0 if all received): ");
+        scanf("%d", &ack);
+
+        if(ack == 0)
+        {
+            window_start += window_size;
+        }
+        else
+        {
+            printf("No Acknowledgement for frame %d...\n", ack);
+
+            printf("Resending frames starting from frame %d\n", ack);
+
+            window_start = ack;
+        }
+    }
+
+    printf("\nAll frames sent successfully.\n");
+
+    return 0;
+}
+```
+
 
 # OUTPUT
+<img width="1280" height="802" alt="image" src="https://github.com/user-attachments/assets/0caa36ff-ddc0-41fe-bf25-6d205800d51a" />
 
  
 # RESULT
